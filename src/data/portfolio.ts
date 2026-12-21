@@ -134,12 +134,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    role: 'Associate Software Engineer',
+    role: 'Associate Software Engineer (Full-Stack)',
     company: 'Parallax Technologies',
     period: 'May 2024 – Present',
-    type: 'Frontend Focus',
+    type: 'Full-Stack',
     points: [
-      'Ship enterprise React, TypeScript & Tailwind UIs for Trans Express Projects.',
+      'Ship full-stack React, TypeScript & Tailwind apps for Trans Express Projects.',
       'Build & integrate Laravel + MySQL APIs, responsive interfaces, and peer reviews.',
     ],
     tech: [

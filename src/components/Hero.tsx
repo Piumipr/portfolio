@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { AtSign, ChevronDown, LayoutPanelLeft } from 'lucide-react';
+import { AtSign, LayoutPanelLeft } from 'lucide-react';
 import { PROFILE, SOCIAL_LINKS, type SocialLink } from '../data/portfolio';
+import HeroBackdrop3D from './HeroBackdrop3D';
 import {
   GitHubIcon,
   HackerRankIcon,
@@ -12,13 +13,13 @@ import {
 function renderSocialIcon(id: SocialLink['id']) {
   switch (id) {
     case 'github':
-      return <GitHubIcon className="h-[19px] w-[19px]" />;
+      return <GitHubIcon className="h-[18px] w-[18px]" />;
     case 'linkedin':
-      return <LinkedInIcon className="h-[19px] w-[19px]" />;
+      return <LinkedInIcon className="h-[18px] w-[18px]" />;
     case 'medium':
-      return <MediumIcon className="h-[19px] w-[19px]" />;
+      return <MediumIcon className="h-[18px] w-[18px]" />;
     case 'hackerrank':
-      return <HackerRankIcon className="h-[19px] w-[19px]" />;
+      return <HackerRankIcon className="h-[18px] w-[18px]" />;
   }
 }
 
@@ -30,98 +31,82 @@ export function Hero() {
       id="home"
       className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-5 py-20 sm:px-8"
     >
-      {/* Ambient radial lighting inspired by Nadhir.dev */}
+      {/* Subtle radial ambient wash */}
       <div
         aria-hidden="true"
         className="hero-ambient pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[760px] animate-fade-up">
-        {/* Top Row: Circular 3D Avatar + Two-line Bold Greeting */}
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-          <div className="relative shrink-0">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-2 rounded-full bg-brand-500/25 blur-xl dark:bg-brand-500/30"
-            />
-            <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-brand-300/40 bg-gradient-to-br from-[#3f2e73] to-[#1f163b] shadow-2xl ring-4 ring-brand-500/15 sm:h-32 sm:w-32">
-              {!avatarFailed ? (
-                <img
-                  src={PROFILE.avatarPath}
-                  alt={`${PROFILE.fullName} — 3D avatar portrait`}
-                  onError={() => setAvatarFailed(true)}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              ) : (
-                <span className="text-3xl font-extrabold tracking-tight text-brand-200">
-                  PR
-                </span>
-              )}
-            </div>
+      {/* Interactive Three.js polyhedron, tech orbit & cursor constellation */}
+      <HeroBackdrop3D />
+
+      <div className="relative z-10 mx-auto w-full max-w-[820px] animate-fade-up">
+        {/* Avatar + Two-line Headline (strictly 2 clean lines on desktop) */}
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#2a1e4d] shadow-[0_12px_36px_-12px_rgba(0,0,0,0.9)] sm:h-[118px] sm:w-[118px]">
+            {!avatarFailed ? (
+              <img
+                src={PROFILE.avatarPath}
+                alt={PROFILE.fullName}
+                onError={() => setAvatarFailed(true)}
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            ) : (
+              <span className="text-2xl font-bold text-brand-200">PR</span>
+            )}
           </div>
 
-          <div className="space-y-1">
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-zinc-950 sm:text-[54px] dark:text-white">
-              <span className="inline-flex flex-wrap items-center gap-x-2.5">
-                <span>Hey, I&apos;m</span>
-                <span className="text-brand-gradient">{PROFILE.firstName}</span>
-                <SparkleIcon className="inline-block h-9 w-9 animate-sparkle-pulse sm:h-11 sm:w-11" />
-              </span>
-              <span className="mt-1 block">
-                <span>A </span>
-                <span className="text-brand-gradient">{PROFILE.role}</span>
-              </span>
-            </h1>
-          </div>
+          <h1 className="text-[36px] font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-[46px] md:text-[54px]">
+            <span className="flex items-center gap-2.5 sm:whitespace-nowrap">
+              <span>Hey, I&apos;m</span>
+              <span className="text-brand-gradient">{PROFILE.firstName}</span>
+              <SparkleIcon className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
+            </span>
+            <span className="mt-1.5 block sm:whitespace-nowrap">
+              <span>A </span>
+              <span className="text-brand-gradient">{PROFILE.role}</span>
+            </span>
+          </h1>
         </div>
 
-        {/* Concise Bio Summary */}
-        <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-[18px] sm:leading-[1.65] dark:text-zinc-300/90">
-          A{' '}
-          <strong className="font-semibold text-zinc-950 dark:text-white">
-            frontend-focused engineer
-          </strong>{' '}
-          with 2+ years of{' '}
-          <strong className="font-semibold text-zinc-950 dark:text-white">
-            full-stack
-          </strong>{' '}
-          experience. Crafting clean, responsive web apps with React, TypeScript &amp;
-          Tailwind CSS.
+        {/* Direct, human intro */}
+        <p className="mt-7 max-w-[600px] text-[16px] leading-[1.7] text-zinc-400 sm:text-[17px]">
+          <strong className="font-semibold text-zinc-100">Full-stack developer</strong>{' '}
+          with 2+ years of experience building web applications. Focused on clean
+          interfaces, reliable APIs, and practical software with React, TypeScript,
+          Tailwind CSS, and Laravel.
         </p>
 
-        {/* CTA Buttons + Vertical Divider + Monochrome Social Row */}
-        <div className="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
+        {/* Refined Actions + Social Links */}
+        <div className="mt-9 flex flex-wrap items-center gap-3.5">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-300 bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:bg-zinc-900 dark:border-white/15 dark:bg-[#0d0d14]/90 dark:text-zinc-100 dark:hover:border-brand-400/60 dark:hover:bg-[#141422] dark:hover:shadow-[0_0_24px_-6px_rgba(139,115,232,0.5)]"
+            className="btn-surface inline-flex items-center gap-2 rounded-xl border border-brand-400/35 bg-brand-500/15 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-brand-400/60 hover:bg-brand-500/25"
           >
-            <AtSign className="h-4 w-4 text-zinc-300" />
+            <AtSign className="h-4 w-4 text-brand-300" />
             <span>Contact Me</span>
           </a>
 
           <a
             href="#projects"
-            className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:bg-zinc-50 dark:border-white/15 dark:bg-[#0d0d14]/90 dark:text-zinc-100 dark:hover:border-brand-400/60 dark:hover:bg-[#141422] dark:hover:shadow-[0_0_24px_-6px_rgba(139,115,232,0.5)]"
+            className="btn-surface inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#0b0b13]/90 px-5 py-2.5 text-sm font-medium text-zinc-100 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-[#13131f]"
           >
-            <LayoutPanelLeft className="h-4 w-4 text-zinc-500 dark:text-zinc-300" />
+            <LayoutPanelLeft className="h-4 w-4 text-zinc-400" />
             <span>View Projects</span>
           </a>
 
-          <span
-            aria-hidden="true"
-            className="mx-1 hidden h-5 w-px bg-zinc-300 sm:inline-block dark:bg-white/20"
-          />
+          <span aria-hidden="true" className="mx-1.5 hidden h-5 w-px bg-white/15 sm:block" />
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.id}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${social.label} (${social.handle})`}
+                aria-label={social.label}
                 title={social.label}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-zinc-600 transition-all hover:-translate-y-0.5 hover:bg-zinc-200/70 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.08] dark:hover:text-white"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-zinc-400 transition-all hover:-translate-y-0.5 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
               >
                 {renderSocialIcon(social.id)}
               </a>
@@ -129,15 +114,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Subtle Scroll Hint */}
-      <a
-        href="#skills"
-        aria-label="Scroll to capabilities and skills"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 text-zinc-400 transition-colors hover:text-brand-400 dark:text-zinc-600 dark:hover:text-brand-300"
-      >
-        <ChevronDown className="h-5 w-5 animate-bounce" />
-      </a>
     </section>
   );
 }
