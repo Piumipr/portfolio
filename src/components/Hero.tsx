@@ -38,7 +38,8 @@ export function Hero() {
 
       <HeroBackdrop3D />
 
-      <div className="relative z-10 mx-auto w-full max-w-[820px] animate-fade-up">
+      <div className="relative z-10 mx-auto w-full max-w-5xl animate-fade-up">
+        <div className="max-w-[660px]">
         {/* Avatar + Two-line Headline */}
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
           <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#241b42] shadow-[0_14px_36px_-12px_rgba(0,0,0,0.9)] sm:h-[116px] sm:w-[116px]">
@@ -108,6 +109,7 @@ export function Hero() {
               </a>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </section>
