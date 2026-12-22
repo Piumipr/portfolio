@@ -89,15 +89,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Quiet direct CTA on desktop + Mobile toggle */}
-        <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="btn-secondary hidden px-3.5 py-1.5 text-xs md:inline-flex"
-          >
-            Contact
-          </a>
-
+        {/* Balance spacer on desktop so pill nav stays centered + Mobile toggle */}
+        <div className="flex items-center md:w-[104px] md:justify-end">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
