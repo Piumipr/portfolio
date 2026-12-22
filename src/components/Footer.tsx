@@ -22,14 +22,14 @@ function renderFooterIcon(id: SocialLink['id']) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] px-5 py-8 sm:px-8">
+    <footer className="border-t border-white/[0.07] px-5 py-10 sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex items-center gap-3 text-xs text-zinc-500">
           <a href="#home" className="inline-flex items-center gap-2 text-sm font-semibold">
             <BrandLogo className="h-4 w-4" />
             <span className="text-brand-gradient">{PROFILE.brand}</span>
           </a>
-          <span>·</span>
+          <span className="text-zinc-700">/</span>
           <span>
             © {new Date().getFullYear()} {PROFILE.fullName}
           </span>

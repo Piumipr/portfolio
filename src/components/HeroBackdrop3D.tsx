@@ -52,15 +52,15 @@ function Polyhedron() {
   });
 
   return (
-    <group ref={group} position={[3.6, 0.1, -1.2]}>
+    <group ref={group} position={[3.7, 0.1, -1.4]}>
       <mesh ref={mesh}>
-        <icosahedronGeometry args={[1.6, 1]} />
-        <meshBasicMaterial color={ACCENT} wireframe transparent opacity={0.34} />
+        <icosahedronGeometry args={[1.55, 1]} />
+        <meshBasicMaterial color={ACCENT} wireframe transparent opacity={0.25} />
       </mesh>
       {/* Faint inner core for depth */}
       <mesh>
-        <icosahedronGeometry args={[1.0, 0]} />
-        <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.14} />
+        <icosahedronGeometry args={[0.98, 0]} />
+        <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.11} />
       </mesh>
       <TechOrbit />
     </group>
@@ -215,10 +215,10 @@ function Constellation() {
         </bufferGeometry>
         <pointsMaterial
           color="#a5b4fc"
-          size={0.04}
+          size={0.036}
           sizeAttenuation
           transparent
-          opacity={0.65}
+          opacity={0.5}
         />
       </points>
       <lineSegments ref={lines}>
@@ -229,7 +229,7 @@ function Constellation() {
             usage={THREE.DynamicDrawUsage}
           />
         </bufferGeometry>
-        <lineBasicMaterial color={ACCENT} transparent opacity={0.35} />
+        <lineBasicMaterial color={ACCENT} transparent opacity={0.28} />
       </lineSegments>
     </>
   );

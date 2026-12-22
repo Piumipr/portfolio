@@ -21,7 +21,7 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`spotlight-card relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#090910]/85 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] backdrop-blur-md transition-[border-color,transform] duration-300 hover:border-white/[0.16] ${className}`}
+      className={`spotlight-card relative overflow-hidden rounded-xl border border-white/[0.09] bg-[#0d0e16]/95 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_10px_30px_-18px_rgba(0,0,0,0.85)] transition-[border-color,transform,box-shadow] duration-300 hover:border-white/[0.18] ${className}`}
     >
       <div
         aria-hidden="true"

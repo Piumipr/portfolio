@@ -17,34 +17,36 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 18);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 18);
 
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (sections.length === 0) return;
+      // If near the very bottom of the page, highlight Contact
+      const nearBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveId(NAV_ITEMS[NAV_ITEMS.length - 1].id);
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      const probe = scrollY + 140;
+      let current = NAV_ITEMS[0].id;
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= probe) {
+          current = item.id;
         }
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveId(current);
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
   }, []);
 
   return (
@@ -91,9 +93,9 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="btn-surface hidden rounded-lg border border-white/12 bg-[#0d0d16] px-3.5 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-brand-400/50 hover:text-white md:inline-flex"
+            className="btn-secondary hidden px-3.5 py-1.5 text-xs md:inline-flex"
           >
-            Say hello
+            Contact
           </a>
 
           <button
